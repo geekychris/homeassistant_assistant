@@ -38,6 +38,14 @@ haassistant:
     token: ${TELEGRAM_TOKEN:}
     allowed-chat-ids: ${TELEGRAM_ALLOWED_CHAT_IDS:}
 
+  security:
+    # Bearer token required on /api/** and /ws/**. Empty = every request refused.
+    api-token: ${HAASSISTANT_API_TOKEN:}
+    # CSV of exact origins allowed cross-origin. Empty = same-origin only; '*' is ignored.
+    allowed-origins: ${HAASSISTANT_ALLOWED_ORIGINS:}
+    # Local-dev opt-in ONLY: skips token auth. Off by default.
+    auth-disabled: ${HAASSISTANT_AUTH_DISABLED:false}
+
 logging:
   level:
     com.hitorro.haassistant: DEBUG

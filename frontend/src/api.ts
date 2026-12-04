@@ -2,8 +2,16 @@ import type {
   Area, ChatMessageRow, ConversationSession, EntityNoteRow, Grouping, HaEntity, Instance, Schedule,
 } from './types';
 
+// Bearer token for the backend (HAASSISTANT_API_TOKEN), kept in localStorage.
+export const getToken = () => localStorage.getItem('haassistant.token') ?? '';
+export const setToken = (t: string) => localStorage.setItem('haassistant.token', t);
+const authHeaders = (): Record<string, string> => {
+  const t = getToken();
+  return t ? { authorization: `Bearer ${t}` } : {};
+};
+
 async function get<T>(url: string): Promise<T> {
-  const r = await fetch(url);
+  const r = await fetch(url, { headers: authHeaders() });
   if (!r.ok) throw new Error(`${url}: ${r.status}`);
   return r.json();
 }
@@ -11,7 +19,7 @@ async function get<T>(url: string): Promise<T> {
 async function send<T>(method: string, url: string, body?: unknown): Promise<T> {
   const r = await fetch(url, {
     method,
-    headers: { 'content-type': 'application/json' },
+    headers: { 'content-type': 'application/json', ...authHeaders() },
     body: body == null ? undefined : JSON.stringify(body),
   });
   if (!r.ok) throw new Error(`${method} ${url}: ${r.status}`);
@@ -64,5 +72,5 @@ export const api = {
 
 export function openWs(): WebSocket {
   const proto = location.protocol === 'https:' ? 'wss' : 'ws';
-  return new WebSocket(`${proto}://${location.host}/ws/ui`);
+  return new WebSocket(`${proto}://${location.host}/ws/ui?token=${encodeURIComponent(getToken())}`);
 }

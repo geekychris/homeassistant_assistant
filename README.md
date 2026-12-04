@@ -38,3 +38,17 @@ npm install && npm run dev
 ```bash
 cli/hass "turn off the kitchen chandelier"
 ```
+
+### Security configuration
+
+The API can call any Home Assistant service, so it is locked down by default:
+
+| Variable | Default | Meaning |
+|---|---|---|
+| `HAASSISTANT_API_TOKEN` | empty | Bearer token required on `/api/**` and `/ws/**`. **Empty = every request is refused (401).** |
+| `HAASSISTANT_ALLOWED_ORIGINS` | empty | CSV of exact origins allowed cross-origin. Empty = same-origin only; `*` is ignored. |
+| `HAASSISTANT_AUTH_DISABLED` | `false` | Local-dev opt-in only: set `true` to skip token auth. |
+
+Clients: the CLI reads `HAASSISTANT_API_TOKEN` (or `api_token` in `~/.config/hass-cli.json`);
+the web UI reads the token from `localStorage['haassistant.token']`
+(set it once in the browser console: `localStorage.setItem('haassistant.token','<token>')`).
