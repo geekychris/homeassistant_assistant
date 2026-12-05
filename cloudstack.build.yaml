@@ -1,0 +1,6 @@
+stack: generic
+commands:
+  setup: cd frontend && npm ci --cache "$PWD/../.npm-cache" --no-audit --no-fund
+  verify: mvn -B -f backend/pom.xml -Dmaven.repo.local="$PWD/.mvn-repo" verify && cd frontend && npm run build
+environment:
+  env: {TZ: UTC}
