@@ -35,3 +35,7 @@ data/
 # Logs
 *.log
 logs/
+
+# Build caches (Jenkins uses a throwaway HOME)
+.mvn-repo/
+.npm-cache/
