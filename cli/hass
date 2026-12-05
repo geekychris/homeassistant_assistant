@@ -12,7 +12,8 @@ Config (auto-created on first run): ~/.config/hass-cli.json
 
   {
     "base_url": "http://localhost:8080",
-    "session_id": 1
+    "session_id": 1,
+    "api_token": "..."        # or env HAASSISTANT_API_TOKEN
   }
 
 Same backend, same conversation memory the web UI sees. No streaming —
@@ -53,6 +54,9 @@ def http(method: str, url: str, body: dict | None = None) -> dict | list | None:
     req = urllib.request.Request(url, data=data, method=method)
     if data is not None:
         req.add_header("Content-Type", "application/json")
+    token = os.environ.get("HAASSISTANT_API_TOKEN") or load_config().get("api_token")
+    if token:
+        req.add_header("Authorization", f"Bearer {token}")
     try:
         with urllib.request.urlopen(req, timeout=120) as resp:
             raw = resp.read()
