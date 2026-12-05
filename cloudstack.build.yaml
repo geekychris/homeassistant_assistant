@@ -4,4 +4,3 @@ commands:
   verify: mvn -B -f backend/pom.xml -Dmaven.repo.local="$PWD/.mvn-repo" verify && cd frontend && npm run build
 environment:
   env: {TZ: UTC}
-  packages: [openjdk-21-jdk, maven, nodejs, npm]

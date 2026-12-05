@@ -39,3 +39,6 @@ logs/
 # Build caches (Jenkins uses a throwaway HOME)
 .mvn-repo/
 .npm-cache/
+
+# TypeScript incremental build info
+*.tsbuildinfo
