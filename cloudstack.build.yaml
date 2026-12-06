@@ -1,6 +1,10 @@
-stack: generic
+# Jenkins pr-check and the agent sandbox build both halves: the Spring Boot backend
+# (Maven, Java 21) and the frontend (Node 20). stack: generic alone gave neither
+# Maven nor Node, so verify exited 127 (mvn: command not found).
+stack: maven-library
 commands:
   setup: cd frontend && npm ci --cache "$PWD/../.npm-cache" --no-audit --no-fund
   verify: mvn -B -f backend/pom.xml -Dmaven.repo.local="$PWD/.mvn-repo" verify && cd frontend && npm run build
 environment:
+  capabilities: [java-21, maven, node-20]
   env: {TZ: UTC}
